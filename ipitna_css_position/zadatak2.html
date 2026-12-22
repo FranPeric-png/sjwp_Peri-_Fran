@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .body {
+        position: relative;
+        width: 400px;
+        height: 300px;
+        background-color: rgb(0, 0, 0);
+      }
+      .red {
+        position: absolute;
+        width: 380px;
+        height: 280px;
+        left: 2.5%;
+        top: 3%;
+        background-color: #e3516e;
+      }
+      .circle1 {
+        width: 40px;
+        height: 40px;
+        top: 30%;
+        left: 45%;
+        position: absolute;
+        border-radius: 50%;
+        background-color: #511818;
+      }
+      .circle2{
+           width: 40px;
+        height: 40px;
+        top: 75%;
+        left: 45%;
+        position: absolute;
+        border-radius: 50%;
+        background-color: #511818;
+
+
+      }
+      .oblik {
+        width: 250px;
+        height: 100px;
+        position: absolute;
+        background-color: #511818;
+        top: 35%;
+        left: 17%;
+        clip-path: polygon(
+           0px 0px,
+           75px 0px,
+           75px 40px,
+           180px 40px,
+           180px 0px,
+           300px 0px,
+           0px 1000px,
+           0px 75px, 
+           0px 0px
+           
+           
+
+
+           
+            
+
+        );
+        
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      src="./image.png"
+      
+      alt="slika"
+      width="400"
+      height="300"
+    />
+    <div class="body">
+      <div class="red">
+        <div class="oblik"></div>
+        <div class="circle2"></div>
+        <div class="circle1">
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
