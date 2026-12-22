@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Fran Perić" />
+    <meta name="description" content="Osobna web stranica Frana Perića" />
+
+    <title>Fran Perić | Moja osobna stranica</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --cyan: #8ff6ff;
+        --pink: #fdbcf7;
+        --plum: #7a4a78;
+        --ink: #0b0710;
+        --paper: #fffafe;
+        --naslov: "Dela Gothic One", Impact, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(var(--cyan), var(--pink)) fixed;
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--cyan);
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 4px solid var(--plum);
+        outline-offset: 4px;
+      }
+
+      /* ---------- POZADINA ---------- */
+
+      .bg {
+        position: fixed;
+        inset: -15px;
+        z-index: -3;
+        background: url("./slike/pozadina.png") left center / cover no-repeat;
+        transform: translate(var(--mx, 0px), var(--my, 0px));
+        transition: transform 0.3s ease-out;
+      }
+
+      /* manga točkice */
+      .dots {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background: radial-gradient(circle, #0b071038 1.5px, transparent 2px) 0
+          0 / 12px 12px;
+        -webkit-mask-image: linear-gradient(to left, black, transparent 55%);
+        mask-image: linear-gradient(to left, black, transparent 55%);
+      }
+
+      #zvijezde {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* ---------- TRAKA NAPRETKA ---------- */
+
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--cyan), var(--pink));
+        transform: scaleX(0);
+        transform-origin: left;
+        z-index: 101;
+      }
+
+      /* ---------- NAVIGACIJA ---------- */
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 16px 4%;
+        background: var(--ink);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: var(--naslov);
+        font-size: 24px;
+        color: var(--pink);
+        text-shadow: 2px 2px 0 var(--plum);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 8px;
+      }
+
+      nav a {
+        display: block;
+        padding: 6px 14px;
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transform: skewX(-10deg);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+
+      nav a:hover {
+        background: var(--pink);
+        color: var(--ink);
+      }
+
+      nav a.active {
+        background: var(--cyan);
+        color: var(--ink);
+      }
+
+      /* ---------- NASLOVNICA ---------- */
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding: 110px 5% 60px;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-family: var(--naslov);
+        font-weight: 400;
+        font-size: clamp(56px, min(9vw, 21vh), 150px);
+        line-height: 1.12;
+        color: var(--paper);
+        -webkit-text-stroke: 8px var(--ink);
+        paint-order: stroke fill;
+        filter: drop-shadow(7px 7px 0 var(--plum));
+      }
+
+      .hero h1 span {
+        display: block;
+        width: fit-content;
+        animation: slam 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+      }
+
+      .hero h1 span:nth-child(2) {
+        color: var(--cyan);
+        animation-delay: 0.2s;
+      }
+
+      .hero h1:hover {
+        animation: glitch 0.35s steps(2) 2;
+      }
+
+      .hero h2 {
+        font-size: clamp(18px, 1.9vw, 26px);
+        margin: 22px 0 10px;
+      }
+
+      .typed {
+        display: inline-block;
+        min-height: 40px;
+        padding: 6px 16px;
+        margin-bottom: 14px;
+        background: var(--ink);
+        color: var(--cyan);
+        font-weight: 600;
+        transform: skewX(-10deg);
+      }
+
+      .typed::after {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        margin-left: 4px;
+        vertical-align: -2px;
+        background: var(--pink);
+        animation: blink 0.8s steps(1) infinite;
+      }
+
+      .hero p {
+        max-width: 520px;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 15px 32px;
+        background: var(--pink);
+        border: 4px solid var(--ink);
+        box-shadow: 7px 7px 0 var(--ink);
+        color: var(--ink);
+        font-family: var(--naslov);
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s,
+          background 0.2s;
+      }
+
+      .button:hover {
+        background: var(--cyan);
+        transform: translate(3px, 3px);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .button:active {
+        transform: translate(7px, 7px);
+        box-shadow: 0 0 0 var(--ink);
+      }
+
+      /* lebdeći manga znakovi */
+      .menace span {
+        position: absolute;
+        font-family: var(--naslov);
+        font-size: clamp(40px, 6vw, 95px);
+        color: var(--plum);
+        -webkit-text-stroke: 6px var(--ink);
+        paint-order: stroke fill;
+        user-select: none;
+        animation: menace 2.4s ease-in-out infinite;
+      }
+
+      .menace span:nth-child(1) {
+        right: 6%;
+        top: 15%;
+      }
+      .menace span:nth-child(2) {
+        right: 14%;
+        top: 29%;
+        font-size: clamp(32px, 4.5vw, 70px);
+        animation-delay: -0.8s;
+      }
+      .menace span:nth-child(3) {
+        right: 5%;
+        top: 43%;
+        font-size: clamp(26px, 3.4vw, 54px);
+        animation-delay: -1.6s;
+      }
+
+      /* ---------- POKRETNA TRAKA ---------- */
+
+      .marquee {
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--cyan);
+        padding: 14px 0;
+        font-family: var(--naslov);
+        white-space: nowrap;
+      }
+
+      .marquee div {
+        display: flex;
+        width: max-content;
+        animation: marquee 22s linear infinite;
+      }
+
+      .marquee span {
+        padding-right: 30px;
+      }
+
+      .marquee b {
+        color: var(--pink);
+        font-weight: 400;
+        margin-left: 30px;
+      }
+
+      /* ---------- SEKCIJE ---------- */
+
+      section {
+        padding: 90px 5%;
+      }
+
+      .title {
+        width: fit-content;
+        padding: 10px 24px;
+        background: var(--ink);
+        color: var(--pink);
+        font-family: var(--naslov);
+        font-weight: 400;
+        font-size: clamp(21px, 2.5vw, 36px);
+        line-height: 1.35;
+        box-shadow: 7px 7px 0 var(--cyan);
+        transform: rotate(-1.5deg);
+        margin-bottom: 24px;
+      }
+
+      .subtitle {
+        width: fit-content;
+        padding: 4px 12px;
+        background: var(--paper);
+        font-weight: 500;
+        margin-bottom: 30px;
+      }
+
+      .about,
+      .card,
+      .list a {
+        background: var(--paper);
+        border: 4px solid var(--ink);
+        box-shadow: 8px 8px 0 var(--ink);
+      }
+
+      .about {
+        padding: 34px;
+        line-height: 1.9;
+      }
+
+      .about h3 {
+        font-family: var(--naslov);
+        font-weight: 400;
+        font-size: 24px;
+        color: var(--plum);
+        margin-bottom: 14px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 28px;
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        padding: 28px;
+        transform: perspective(800px) rotateX(var(--rx, 0deg))
+          rotateY(var(--ry, 0deg));
+        transition:
+          transform 0.15s,
+          opacity 0.7s,
+          translate 0.7s,
+          background 0.25s;
+      }
+
+      /* svjetlo koje prati miš */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--x, 50%) var(--y, 50%),
+          var(--cyan),
+          transparent 65%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .card:nth-child(even)::before {
+        background: radial-gradient(
+          circle at var(--x, 50%) var(--y, 50%),
+          var(--pink),
+          transparent 65%
+        );
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card > * {
+        position: relative;
+      }
+
+      .icon {
+        width: fit-content;
+        font-size: 40px;
+        margin-bottom: 10px;
+        transition: transform 0.4s cubic-bezier(0.2, 2, 0.4, 1);
+      }
+
+      .card:hover .icon {
+        transform: scale(1.25) rotate(-12deg);
+      }
+
+      .card h3 {
+        font-family: var(--naslov);
+        font-weight: 400;
+        font-size: 19px;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        line-height: 1.7;
+      }
+
+      .card a {
+        display: inline-block;
+        margin-top: 16px;
+        color: var(--ink);
+        font-weight: 700;
+        text-decoration: underline 3px var(--plum);
+        text-underline-offset: 5px;
+      }
+
+      /* ---------- LISTA RADOVA ---------- */
+
+      .list a {
+        display: block;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        color: var(--ink);
+        text-decoration: none;
+        background: linear-gradient(100deg, var(--cyan) 50%, var(--paper) 50.2%)
+          100% 0 / 210% 100%;
+        transition:
+          background-position 0.4s,
+          transform 0.25s;
+      }
+
+      .list a:hover {
+        background-position: 0 0;
+        transform: translateX(12px);
+      }
+
+      .list span {
+        font-family: var(--naslov);
+      }
+
+      /* ---------- GALERIJA ---------- */
+
+      .image-box {
+        width: fit-content;
+        max-width: 100%;
+        padding: 16px;
+        background: var(--paper);
+        border: 4px solid var(--ink);
+        box-shadow: 10px 10px 0 var(--ink);
+        rotate: 1.5deg;
+        transition:
+          rotate 0.4s,
+          opacity 0.7s,
+          translate 0.7s;
+      }
+
+      .image-box:hover {
+        rotate: 0deg;
+      }
+
+      .image-box img {
+        display: block;
+        width: min(560px, 100%);
+        border: 3px solid var(--ink);
+      }
+
+      .image-box p {
+        margin-top: 14px;
+        font-weight: 500;
+      }
+
+      /* ---------- PODNOŽJE ---------- */
+
+      footer {
+        background: var(--ink);
+        color: white;
+        padding: 40px 5%;
+        line-height: 2;
+      }
+
+      footer strong {
+        font-family: var(--naslov);
+        font-weight: 400;
+        color: var(--cyan);
+      }
+
+      #top {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 54px;
+        height: 54px;
+        background: var(--cyan);
+        border: 4px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        color: var(--ink);
+        font-size: 24px;
+        font-weight: 700;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s;
+        z-index: 99;
+      }
+
+      #top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #top:hover {
+        background: var(--pink);
+        transform: translateY(-5px);
+      }
+
+      /* ---------- POJAVLJIVANJE I KLIK ---------- */
+
+      .reveal {
+        opacity: 0;
+        translate: 60px 0;
+        transition:
+          opacity 0.7s,
+          translate 0.7s;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      .spark {
+        position: fixed;
+        z-index: 200;
+        pointer-events: none;
+        font-size: 24px;
+        color: var(--pink);
+        -webkit-text-stroke: 4px var(--ink);
+        paint-order: stroke fill;
+      }
+
+      /* ---------- ANIMACIJE ---------- */
+
+      @keyframes slam {
+        from {
+          opacity: 0;
+          transform: scale(2.2) rotate(-8deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes glitch {
+        0% {
+          transform: translate(-6px, 3px) skewX(-6deg);
+        }
+        50% {
+          transform: translate(6px, -3px) skewX(6deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+
+      @keyframes menace {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateY(-16px) rotate(5deg) scale(1.08);
+        }
+      }
+
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* ---------- RAČUNALO: lik lijevo, sadržaj desno ---------- */
+
+      @media (min-width: 1000px) and (min-aspect-ratio: 3/2) {
+        .page {
+          margin-left: max(44vw, 78vh);
+        }
+      }
+
+      /* ---------- MOBITEL I TABLET ---------- */
+
+      @media (max-width: 999px), (max-aspect-ratio: 3/2) {
+        .bg {
+          background-position: 10% center;
+        }
+
+        .hero {
+          align-items: flex-end;
+        }
+
+        .hero h2,
+        .hero p {
+          width: fit-content;
+          padding: 8px 14px;
+          background: var(--paper);
+          border: 3px solid var(--ink);
+        }
+      }
+
+      @media (max-width: 700px) {
+        nav {
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 12px 4%;
+        }
+
+        nav ul {
+          gap: 0;
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        nav a {
+          padding: 5px 7px;
+          font-size: 12px;
+        }
+
+        section {
+          padding: 70px 6%;
+        }
+
+        .about {
+          padding: 24px;
+        }
+      }
+
+      /* za korisnike koji su isključili animacije */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg"></div>
+    <div class="dots"></div>
+    <canvas id="zvijezde"></canvas>
+    <div id="progress"></div>
+
+    <!-- NAVIGACIJA -->
+
+    <nav>
+      <div class="logo">FRAN.</div>
+
+      <ul>
+        <li><a href="#pocetna">Početna</a></li>
+        <li><a href="#omeni">O meni</a></li>
+        <li><a href="#radovi">Moji radovi</a></li>
+        <li><a href="#slike">Slike</a></li>
+        <li><a href="#kontakt">Info</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <!-- NASLOVNA STRANICA -->
+
+      <header class="hero" id="pocetna">
+        <div class="menace" aria-hidden="true">
+          <span>ゴ</span>
+          <span>ゴ</span>
+          <span>ゴ</span>
+        </div>
+
+        <div class="hero-content">
+          <h1><span>FRAN</span> <span>PERIĆ</span></h1>
+
+          <h2>Dobrodošli na moju osobnu web stranicu!</h2>
+
+          <div class="typed" id="typed" aria-hidden="true"></div>
+
+          <p>
+            Ovo je moja osobna stranica na kojoj predstavljam svoje radove, HTML
+            zadatke i školske projekte.
+          </p>
+
+          <a href="#omeni" class="button">UPOZNAJ ME ↓</a>
+        </div>
+      </header>
+
+      <!-- POKRETNA TRAKA -->
+
+      <div class="marquee" aria-hidden="true">
+        <div>
+          <span>HTML PROJEKTI <b>★</b></span>
+          <span>CSS DIZAJN <b>★</b></span>
+          <span>ŠKOLSKI ZADACI <b>★</b></span>
+          <span>WEB PROGRAMIRANJE <b>★</b></span>
+          <span>HTML PROJEKTI <b>★</b></span>
+          <span>CSS DIZAJN <b>★</b></span>
+          <span>ŠKOLSKI ZADACI <b>★</b></span>
+          <span>WEB PROGRAMIRANJE <b>★</b></span>
+          <span>HTML PROJEKTI <b>★</b></span>
+          <span>CSS DIZAJN <b>★</b></span>
+          <span>ŠKOLSKI ZADACI <b>★</b></span>
+          <span>WEB PROGRAMIRANJE <b>★</b></span>
+          <span>HTML PROJEKTI <b>★</b></span>
+          <span>CSS DIZAJN <b>★</b></span>
+          <span>ŠKOLSKI ZADACI <b>★</b></span>
+          <span>WEB PROGRAMIRANJE <b>★</b></span>
+        </div>
+      </div>
+
+      <!-- O MENI -->
+
+      <section id="omeni">
+        <h2 class="title reveal">O MENI</h2>
+        <p class="subtitle reveal">Nekoliko riječi o mojoj web stranici.</p>
+
+        <div class="about reveal">
+          Bok! Ja sam <strong>Fran Perić</strong>.
+          <br />
+          Dobrodošli na moju osobnu web stranicu!
+          <br />
+          Ovu stranicu izrađujem pomoću HTML-a i CSS-a kako bih predstavio svoje
+          znanje, zadatke i projekte iz web programiranja.
+          <br />
+          Na stranici možete pronaći moje školske radove, HTML primjere i
+          različite zadatke koje izrađujem.
+        </div>
+      </section>
+
+      <!-- ŠTO SE NALAZI NA STRANICI -->
+
+      <section>
+        <h2 class="title reveal">ŠTO SE NALAZI NA STRANICI?</h2>
+        <p class="subtitle reveal">Istražite sadržaj moje osobne stranice.</p>
+
+        <div class="cards">
+          <div class="card reveal">
+            <div class="icon">💻</div>
+            <h3>HTML projekti</h3>
+            <p>
+              Moji projekti i primjeri izrađeni pomoću HTML programskog jezika.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🎨</div>
+            <h3>CSS dizajn</h3>
+            <p>
+              Primjeri stiliziranja web stranica, boja, rasporeda i animacija.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">📚</div>
+            <h3>Školski zadaci</h3>
+            <p>Ovdje možete pronaći moje zadaće i praktične školske radove.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🌐</div>
+            <h3>Web programiranje</h3>
+            <p>
+              Učenje i istraživanje mogućnosti izrade modernih web stranica.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOJI RADOVI -->
+
+      <section id="radovi">
+        <h2 class="title reveal">MOJI ŠKOLSKI RADOVI</h2>
+        <p class="subtitle reveal">Odaberite zadatak koji želite otvoriti.</p>
+
+        <div class="list reveal">
+          <a href="./zadace/zadaca1.html">
+            📘 <span>Prva zadaća</span> — HTML zadatak broj 1 →
+          </a>
+
+          <a href="./ipitna_css_position/zadatak1.html">
+            📝 <span>Zadatak 1 iz ispitne</span> — CSS Position →
+          </a>
+
+          <a href="./ipitna_css_position/zadatak2.html">
+            📝 <span>Zadatak 2 iz ispitne</span> — CSS Position →
+          </a>
+        </div>
+      </section>
+
+      <!-- HTML PRIMJERI -->
+
+      <section>
+        <h2 class="title reveal">MOJI HTML PRIMJERI</h2>
+        <p class="subtitle reveal">HTML elementi koje sam učio i koristio.</p>
+
+        <div class="cards">
+          <div class="card reveal">
+            <div class="icon">🔠</div>
+            <h3>HTML naslovi</h3>
+            <p>Koristim naslove od H1 do H6 za organizaciju sadržaja.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">📝</div>
+            <h3>Paragrafi</h3>
+            <p>Element P koristim za pisanje tekstova i opisa.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🔗</div>
+            <h3>Linkovi</h3>
+            <p>Element A koristim za povezivanje različitih web stranica.</p>
+            <a href="https://www.index.hr/" target="_blank" rel="noopener"
+              >Posjeti Index.hr →</a
+            >
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🖼️</div>
+            <h3>Slike</h3>
+            <p>Element IMG koristim za prikazivanje slika na web stranici.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">📋</div>
+            <h3>Liste</h3>
+            <p>Koristim uređene i neuređene HTML liste.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">✨</div>
+            <h3>Formatiranje teksta</h3>
+            <p>Koristim STRONG, EM, BR i HR za oblikovanje sadržaja.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIKE -->
+
+      <section id="slike">
+        <h2 class="title reveal">GALERIJA SLIKA</h2>
+        <p class="subtitle reveal">Slike iz mojih HTML primjera.</p>
+
+        <div class="image-box reveal">
+          <img
+            src="./slike/Yousuf-Karsh-Nelson-Mandela-1990.webp"
+            alt="Portret Nelsona Mandele"
+          />
+          <p>Primjer lokalne slike iz moje mape.</p>
+        </div>
+      </section>
+
+      <!-- INFO -->
+
+      <section id="kontakt">
+        <h2 class="title reveal">O MOJOJ STRANICI</h2>
+        <p class="subtitle reveal">Osobna web stranica Frana Perića.</p>
+
+        <div class="about reveal">
+          <h3>FRAN PERIĆ</h3>
+          <p>Autor: Fran Perić</p>
+          <p>Vrsta stranice: Osobna web stranica</p>
+          <p>Tehnologije: HTML5 i CSS3</p>
+          <p>Projekt: Moja osobna web stranica</p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>
+        <p>© 2026 <strong>FRAN PERIĆ</strong></p>
+        <p>Izrađeno pomoću HTML-a i CSS-a 💻</p>
+        <p>Hvala na posjeti!</p>
+      </footer>
+    </div>
+
+    <button id="top" aria-label="Povratak na vrh">↑</button>
+
+    <script>
+      const smanjiAnimacije = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const imaMis = matchMedia("(hover: hover)").matches;
+
+      // Pojavljivanje elemenata pri pomicanju
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Traka napretka, gumb za vrh i aktivni link
+      const progress = document.getElementById("progress");
+      const topButton = document.getElementById("top");
+      const links = [...document.querySelectorAll("nav a")];
+      const targets = links.map((link) =>
+        document.querySelector(link.getAttribute("href")),
+      );
+
+      function onScroll() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+        topButton.classList.toggle("show", scrollY > 400);
+
+        let current = 0;
+        targets.forEach((target, i) => {
+          if (target.getBoundingClientRect().top < innerHeight * 0.4)
+            current = i;
+        });
+        links.forEach((link, i) =>
+          link.classList.toggle("active", i === current),
+        );
+      }
+
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      topButton.addEventListener("click", () => {
+        scrollTo({ top: 0, behavior: smanjiAnimacije ? "auto" : "smooth" });
+      });
+
+      // Tekst koji se sam piše
+      const typed = document.getElementById("typed");
+      const rijeci = [
+        "HTML projekti",
+        "CSS dizajn",
+        "Školski zadaci",
+        "Web programiranje",
+      ];
+      let rijec = 0,
+        slovo = 0,
+        brisanje = false;
+
+      function pisi() {
+        const tekst = rijeci[rijec];
+        slovo += brisanje ? -1 : 1;
+        typed.textContent = tekst.slice(0, slovo);
+
+        let pauza = brisanje ? 45 : 90;
+        if (!brisanje && slovo === tekst.length) {
+          brisanje = true;
+          pauza = 1500;
+        } else if (brisanje && slovo === 0) {
+          brisanje = false;
+          rijec = (rijec + 1) % rijeci.length;
+          pauza = 300;
+        }
+        setTimeout(pisi, pauza);
+      }
+
+      if (smanjiAnimacije) typed.textContent = rijeci[0];
+      else pisi();
+
+      if (!smanjiAnimacije) {
+        if (imaMis) {
+          // Pozadina lagano prati miš
+          const bg = document.querySelector(".bg");
+          addEventListener("mousemove", (e) => {
+            bg.style.setProperty(
+              "--mx",
+              (0.5 - e.clientX / innerWidth) * 24 + "px",
+            );
+            bg.style.setProperty(
+              "--my",
+              (0.5 - e.clientY / innerHeight) * 24 + "px",
+            );
+          });
+
+          // 3D naginjanje kartica
+          document.querySelectorAll(".card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+              const r = card.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              card.style.setProperty("--x", x * 100 + "%");
+              card.style.setProperty("--y", y * 100 + "%");
+              card.style.setProperty("--ry", (x - 0.5) * 16 + "deg");
+              card.style.setProperty("--rx", (0.5 - y) * 16 + "deg");
+            });
+            card.addEventListener("mouseleave", () => {
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+            });
+          });
+        }
+
+        // Eksplozija zvijezda na klik
+        addEventListener("click", (e) => {
+          if (!e.clientX && !e.clientY) return;
+          for (let i = 0; i < 9; i++) {
+            const s = document.createElement("span");
+            s.className = "spark";
+            s.textContent = "★";
+            s.style.left = e.clientX - 12 + "px";
+            s.style.top = e.clientY - 18 + "px";
+            document.body.appendChild(s);
+
+            const kut = (i / 9) * Math.PI * 2;
+            const d = 60 + Math.random() * 60;
+            s.animate(
+              [
+                { transform: "scale(.3)", opacity: 1 },
+                {
+                  transform: `translate(${Math.cos(kut) * d}px, ${Math.sin(kut) * d}px) rotate(200deg)`,
+                  opacity: 0,
+                },
+              ],
+              { duration: 700, easing: "ease-out" },
+            ).onfinish = () => s.remove();
+          }
+        });
+
+        // Zvijezde koje lebde u pozadini
+        const canvas = document.getElementById("zvijezde");
+        const ctx = canvas.getContext("2d");
+
+        function velicina() {
+          canvas.width = innerWidth;
+          canvas.height = innerHeight;
+        }
+        velicina();
+        addEventListener("resize", velicina);
+
+        const zvijezde = Array.from(
+          { length: innerWidth < 700 ? 14 : 32 },
+          () => ({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: 4 + Math.random() * 9,
+            v: 0.3 + Math.random() * 0.8,
+            a: Math.random() * 6,
+            boja: Math.random() > 0.5 ? "#fffafe" : "#fdbcf7",
+          }),
+        );
+
+        function crtaj() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#0b0710";
+
+          for (const z of zvijezde) {
+            z.y -= z.v;
+            z.a += 0.01;
+            if (z.y < -20) {
+              z.y = canvas.height + 20;
+              z.x = Math.random() * canvas.width;
+            }
+
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+              const r = i % 2 ? z.r * 0.45 : z.r;
+              const k = z.a + (i * Math.PI) / 5;
+              ctx.lineTo(z.x + Math.cos(k) * r, z.y + Math.sin(k) * r);
+            }
+            ctx.closePath();
+            ctx.fillStyle = z.boja;
+            ctx.fill();
+            ctx.stroke();
+          }
+          requestAnimationFrame(crtaj);
+        }
+        crtaj();
+      }
+    </script>
+  </body>
+</html>
